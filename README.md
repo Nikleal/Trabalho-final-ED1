@@ -1,24 +1,24 @@
 # FotoXop 🎨🖼️
 
-Um editor de imagens completo desenvolvido inteiramente na linguagem **C**, com interface gráfica moderna construída utilizando **GTK3**. 
+O **FotoXop** é um editor de imagens robusto desenvolvido em linguagem **C**, utilizando a biblioteca **GTK3** para a interface gráfica. Este projeto foi desenvolvido como trabalho final da disciplina de Estruturas de Dados I na Universidade Federal do Espírito Santo (UFES) - Campus São Mateus.
 
-Este projeto foi o trabalho final da disciplina de Estruturas de Dados I (UFES) e tem como objetivo principal aplicar estruturas de dados clássicas (Pilhas, Listas e Árvores) na resolução de problemas reais de processamento de imagens.
+O grande diferencial deste software é que toda a lógica de manipulação de dados — desde o sistema de "Desfazer" até a busca otimizada de cores — foi implementada manualmente, sem o uso de bibliotecas prontas para estruturas de dados.
 
 ## 🚀 Funcionalidades e Estruturas de Dados
 
-O diferencial deste projeto é que as ferramentas de edição não utilizam bibliotecas prontas do C para a lógica de dados; tudo foi implementado do zero:
+A arquitetura do projeto integra conceitos clássicos de ciência da computação para garantir eficiência no processamento:
 
-* **Matrizes Dinâmicas (`Imagem.c`):** Leitura, alocação e manipulação de pixels (RGB) de imagens nos formatos PPM/PNM.
-* **Sistema de Desfazer - *Ctrl+Z* (`Pilha.c`):** Implementação de uma **Pilha (Stack)** dinâmica para armazenar os estados anteriores da imagem, permitindo reverter filtros aplicados.
-* **Substituição Inteligente de Cores (`AVL.c` e `Lista.c`):** Ferramenta acionada com o botão direito para trocar cores com base em *tolerância*. Utiliza uma **Árvore AVL** para indexar todas as cores da imagem em tempo de execução, otimizando a busca por cores exatas ou aproximadas, retornando uma **Lista Encadeada** com as coordenadas (x, y) dos pixels a serem alterados.
-* **Filtros de Processamento de Imagem:**
-  - Escala de Cinza
-  - Brilho e Contraste
-  - Detecção de Bordas (Filtro de Laplace)
-  - Filtro de Sobel
-  - Filtro Customizado
+* **Matrizes Dinâmicas (`Imagem.c`):** Gerenciamento de pixels (RGB) em memória para imagens nos formatos PPM/PNM.
+* **Sistema de Desfazer (`Pilha.c`):** Utiliza uma **Pilha (Stack)** dinâmica para armazenar os estados anteriores da imagem. Cada vez que um filtro é aplicado, o estado anterior é "empilhado", permitindo a reversão total das edições.
+* **Substituição de Cores com Tolerância (`AVL.c`, `Lista.c` & `Cor.c`):** - Ao clicar em um pixel, o sistema utiliza uma **Árvore AVL** (Árvore Binária de Busca Balanceada) para indexar as cores da imagem.
+    - A busca por cores similares utiliza a **Distância Euclidiana** no espaço RGB.
+    - As coordenadas dos pixels afetados são armazenadas em uma **Lista Encadeada** para garantir que a recoloração seja precisa e eficiente.
+* **Filtros de Imagem:**
+    - Escala de Cinza, Brilho e Contraste.
+    - Filtros de detecção de bordas (Laplace e Sobel).
+    - Interface estilizada via CSS (`estilo.css`) para um visual moderno.
 
-## 🛠️ Tecnologias Utilizadas
+## 🛠️ Tecnologias
 
 ![C](https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white)
 ![GTK3](https://img.shields.io/badge/GTK3-7FE719?style=for-the-badge&logo=gtk&logoColor=333333)
@@ -26,9 +26,9 @@ O diferencial deste projeto é que as ferramentas de edição não utilizam bibl
 
 ## ⚙️ Como compilar e executar (Linux/Ubuntu)
 
-Como o projeto possui uma interface gráfica, é necessário ter a biblioteca do GTK3 instalada no seu sistema.
+Certifique-se de ter as dependências do GTK3 instaladas no seu sistema.
 
-**1. Instale as dependências do GTK3:**
+**1. Instalação das dependências:**
 ```bash
 sudo apt update
 sudo apt install libgtk-3-dev
